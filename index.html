@@ -36,7 +36,7 @@ body{background:#f1f5f9;color:#0f172a}
 .abnr.show{display:block}
 .vp{width:100%;height:630px;overflow:auto;position:relative;background:#e2e8f0;-webkit-overflow-scrolling:touch}
 .mi{position:relative;display:block;width:100%}
-.mi.adding,.mi.moving{cursor:crosshair}
+.mi.adding{cursor:crosshair}
 .mi img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .pins-layer{position:absolute;inset:0;z-index:50;pointer-events:none;transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);will-change:transform}
 .pin{position:absolute;width:26px;height:26px;margin-left:-13px;margin-top:-13px;border-radius:50%;border:2px solid #fff;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 6px rgba(0,0,0,.5);z-index:5;transition:transform .12s;backface-visibility:hidden}
@@ -47,13 +47,7 @@ body{background:#f1f5f9;color:#0f172a}
 .db h2{font-size:15px;margin-bottom:5px}
 .bdg{display:inline-block;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:700;color:#fff;margin-bottom:6px}
 .dr{font-size:12px;margin-bottom:4px;color:#334155}
-.infra-bar{background:#0f172a;color:#cbd5e1;padding:6px 18px;font-size:11.5px;border-bottom:1px solid #334155;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.infra-bar strong{color:#38bdf8}
-.d-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.bedit{background:#0284c7;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer}
-.bmove{background:#d97706;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer}
-.bmove.active{background:#facc15;color:#0f172a}
-.bdel{background:#ef4444;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer}
+.infra-bar{background:#0f172a;color:#cbd5e1;padding:6px 18px;font-size:11.5px;border-bottom:1px solid #334155;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.infra-bar strong{color:#38bdf8}.mi.moving{cursor:crosshair}.d-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bedit{background:#0284c7;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer}.bmove{background:#d97706;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer}.bmove.active{background:#facc15;color:#0f172a}.bdel{background:#ef4444;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer}
 .si{width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;margin-bottom:8px}
 .tl{overflow-y:auto;flex:1;border-top:1px solid #e2e8f0;padding-top:6px}
 .ti{padding:7px 8px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:8px;border-bottom:1px solid #f1f5f9}
@@ -129,7 +123,7 @@ body.is-admin .admin-only{display:inline-block}
   </div>
 </div>
 
-<!-- Modal Adicionar / Editar Torre -->
+<!-- Modal Adicionar Torre -->
 <div class="mb" id="aMod">
   <div class="md">
     <h3 id="aModTitle">Adicionar Nova Torre</h3>
@@ -145,38 +139,18 @@ body.is-admin .admin-only{display:inline-block}
       </select>
     </div>
     <div class="fg"><label>Status</label><select id="nSt"><option value="Confirmado">Confirmado</option><option value="Opcional">Opcional</option></select></div>
-    <div class="fg"><label>Configuração (Fibra Óptica • Nuvem 7d)</label><input id="nIa" value="Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional"></div>
+    <div class="fg"><label>Configuração (Padrão: Nuvem 7d | IA Opcional)</label><input id="nIa" value="Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional"></div>
     <div class="mf"><button class="ba bsec" onclick="cMod()">Cancelar</button><button class="ba badd" id="bSaveT" onclick="sNew()">Salvar no Banco</button></div>
   </div>
 </div>
 
 <script>
 // === CONFIGURAÇÃO DO SUPABASE ===
+// Pegue em: Supabase Dashboard -> Project Settings -> API
 const SUPABASE_URL = "https://qzaefpwkiuxfeavreeyq.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_t7uukpUFYa_IvQ47_FH60A_7hdNdYLZ";
 
-const DEF = [
-  {"id": "T-01", "bloco": "BL. 83", "ref": "Entre os Galpões 3.2 e 3.3 — 2 câmeras (lados esquerdo e direito dos banheiros)", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | 2 câmeras | Fibra Óptica (Anexo Segurança)", "x": 87.654, "y": 25.088},
-  {"id": "T-02", "bloco": "BL. 88", "ref": "Próximo ao Galpão 6.6. Obs.: Posicionamento previsto na calçada — verificar se a área pertence a permissionário ou se é área comum.", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 77.213, "y": 4.256},
-  {"id": "T-03", "bloco": "BL. 91", "ref": "Canteiro Leste/Oeste (L/O)", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 72.357, "y": 38.914},
-  {"id": "T-04", "bloco": "Pórtico 01 (P1) / Rest. Renascer", "ref": "Entrada do P1, corredor do Galpão da Banana e frente do Rest. Renascer (cancelas)", "tipo": "Zona de Acesso / Fluxo / Corredor", "cat": "zona", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 56.313, "y": 35.246},
-  {"id": "T-05", "bloco": "BL. 34", "ref": "Ao lado do Restaurante do Biu", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 34.105, "y": 23.513},
-  {"id": "T-06", "bloco": "Pórtico 02 (P2) — Bloco 03", "ref": "Entrada e saída do P2 + câmera voltada para o estacionamento (quina do Bloco 03)", "tipo": "Zona de Acesso / Fluxo / Corredor", "cat": "zona", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 30.874, "y": 39.995},
-  {"id": "T-07", "bloco": "Reciflor (Bloco 41) — Ref. Galpão H/M", "ref": "Dentro do Reciflor, próximo à grade de proteção (lateral oeste do Bloco 41, cota 15,00 m) — cobertura frontal do banheiro e boa parte do estacionamento. Obs.: Prever possibilidade de direcionar 1 câmera para o interior do Reciflor para monitorar o movimento em dias de feira.", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 82.499, "y": 75.829},
-  {"id": "T-08", "bloco": "ASSUCERE", "ref": "Entrada (abaixo Res. Sup. 250.000L / BL. 43)", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 77.064, "y": 58.759},
-  {"id": "T-09", "bloco": "BL. 111", "ref": "Extremidade esquerda (sudoeste) do BL. 111 — frente ao BL. 28 (cota 12,55 m). Obs.: Instalar proteção com gelo baiano (1 m de cada lado) — repassado à Engenharia.", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 57.789, "y": 9.593},
-  {"id": "T-10", "bloco": "BL. 63 (PRONAF)", "ref": "Extremidade norte, esq. (próx. BL. 92)", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 34.554, "y": 64.66},
-  {"id": "T-11", "bloco": "BL. 63 (PRONAF)", "ref": "Extremidade norte, dir. (frente ao GAP)", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 37.355, "y": 64.825},
-  {"id": "T-12", "bloco": "BL. 118 (GAP)", "ref": "Anexo GAP (conjunto BL. 118 / 64 / 119)", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 40.138, "y": 65.083},
-  {"id": "T-13", "bloco": "BL. 73 (LP-2)", "ref": "Quina sudoeste (canto inferior esquerdo)", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 17.202, "y": 68.987},
-  {"id": "T-14", "bloco": "BL. 72 (LA-3)", "ref": "Face sul (trecho intermediário)", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 21.461, "y": 80.484},
-  {"id": "T-15", "bloco": "Acesso Hosp. Pelópidas Silveira (BL. 117 / 89)", "ref": "Área deslocada a oeste/sudoeste do BL. 117/89 — cobertura de parte do pátio e entrada/saída pelo Hospital Pelópidas Silveira. Obs.: Instalar proteção com gelo baiano aos arredores e placas de Proibido Estacionar (Engenharia).", "tipo": "Zona de Acesso / Fluxo / Corredor", "cat": "zona", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 10.87, "y": 62.991},
-  {"id": "T-16", "bloco": "Estacionamento Subsolo (LA-4 / LA-6)", "ref": "Saída do estacionamento subsolo (em frente ao Galpão LA-6, abaixo do S. Natural 50,76 m²)", "tipo": "Zona de Acesso / Fluxo / Corredor", "cat": "zona", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 39.26, "y": 89.984},
-  {"id": "T-17", "bloco": "BL. 55 / BL. 51", "ref": "Canteiro S. Natural (Balança / Casa Lotérica)", "tipo": "Zona de Fluxo Viário / Comercial", "cat": "zona", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 58.536, "y": 62.168},
-  {"id": "T-18", "bloco": "BL. 42 (Sul)", "ref": "Extremidade sul (Carga e Descarga / Rua SD 5519)", "tipo": "Zona de Carga e Descarga", "cat": "zona", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 76.616, "y": 79.826},
-  {"id": "T-19", "bloco": "Ref. Mercadinho Valterlene", "ref": "Quina noroeste — próximo ao Mercadinho Valterlene", "tipo": "Zona de Acesso / Fluxo / Corredor", "cat": "zona", "status": "Confirmado", "ia": "Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional", "x": 78.39, "y": 21.679}
-];
-
+const DEF = [{"id": "T-01", "bloco": "BL. 83", "ref": "Entre os Galpões 3.2 e 3.3 — 2 câmeras (lados esquerdo e direito dos banheiros)", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (2 câmeras) | Analítico IA: Opcional", "x": 87.654, "y": 25.088}, {"id": "T-02", "bloco": "BL. 88", "ref": "Próximo ao Galpão 6.6. Obs.: Posicionamento previsto na calçada — verificar se a área pertence a permissionário ou se é área comum.", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 77.213, "y": 4.256}, {"id": "T-03", "bloco": "BL. 91", "ref": "Canteiro Leste/Oeste (L/O)", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 72.357, "y": 38.914}, {"id": "T-04", "bloco": "Pórtico 01 (P1) / Rest. Renascer", "ref": "Entrada do P1, corredor do Galpão da Banana e frente do Rest. Renascer (entrada das cancelas)", "tipo": "Zona de Acesso / Fluxo", "cat": "zona", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 56.313, "y": 35.246}, {"id": "T-05", "bloco": "BL. 34", "ref": "Ao lado do Restaurante do Biu", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 34.105, "y": 23.513}, {"id": "T-06", "bloco": "Pórtico 02 (P2) — Bloco 03", "ref": "Entrada e saída do P2 + câmera voltada para o estacionamento (quina do Bloco 03)", "tipo": "Zona de Acesso / Fluxo", "cat": "zona", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 30.874, "y": 39.995}, {"id": "T-07", "bloco": "Reciflor (Bloco 41) — Ref. Galpão H/M", "ref": "Dentro do Reciflor, próximo à grade de proteção (lateral oeste do Bloco 41, cota 15,00 m) — cobertura frontal do banheiro e boa parte do estacionamento. Obs.: Prever possibilidade de direcionar 1 câmera para o interior do Reciflor para monitorar o movimento em dias de feira.", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 84.537, "y": 80.344}, {"id": "T-08", "bloco": "ASSUCERE", "ref": "Entrada (abaixo Res. Sup. 250.000L / BL. 43)", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 77.064, "y": 58.759}, {"id": "T-09", "bloco": "BL. 111", "ref": "Extremidade esquerda (sudoeste) do BL. 111 — frente ao BL. 28 (cota 12,55 m). Obs.: Instalar proteção com gelo baiano (1 m de cada lado) para impedir estacionamento de caminhões e obstrução da visão das câmeras (Engenharia).", "tipo": "Banheiro (Preventivo)", "cat": "preventivo", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 57.789, "y": 9.593}, {"id": "T-10", "bloco": "BL. 63 (PRONAF)", "ref": "Extremidade norte, esq. (próx. BL. 92)", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 34.554, "y": 64.66}, {"id": "T-11", "bloco": "BL. 63 (PRONAF)", "ref": "Extremidade norte, dir. (frente ao GAP)", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 37.355, "y": 64.825}, {"id": "T-12", "bloco": "BL. 118 (GAP)", "ref": "Anexo GAP (conjunto BL. 118 / 64 / 119)", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 40.138, "y": 65.083}, {"id": "T-13", "bloco": "BL. 73 (LP-2)", "ref": "Quina sudoeste (canto inferior esquerdo)", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 17.202, "y": 68.987}, {"id": "T-14", "bloco": "BL. 72 (LA-3)", "ref": "Face sul (trecho intermediário)", "tipo": "Banheiro — Crítico (Furto)", "cat": "critico", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 21.461, "y": 80.484}, {"id": "T-15", "bloco": "Acesso Hosp. Pelópidas Silveira (BL. 117 / 89)", "ref": "Área deslocada a oeste/sudoeste do BL. 117/89 — cobertura de parte do pátio e entrada/saída pelo Hospital Pelópidas Silveira. Obs.: Instalar proteção com gelo baiano aos arredores e placas de Proibido Estacionar (Engenharia).", "tipo": "Zona de Acesso (Hosp. Pelópidas)", "cat": "zona", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 8.324, "y": 64.487}, {"id": "T-16", "bloco": "Estacionamento Subsolo (LA-4 / LA-6)", "ref": "Saída do estacionamento subsolo (em frente ao Galpão LA-6, abaixo do S. Natural 50,76 m²)", "tipo": "Zona de Acesso / Estacionamento", "cat": "zona", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 35.605, "y": 90.332}, {"id": "T-17", "bloco": "BL. 55 / BL. 51", "ref": "Canteiro S. Natural (Balança / Casa Lotérica)", "tipo": "Zona de Fluxo Viário / Comercial", "cat": "zona", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 58.536, "y": 62.168}, {"id": "T-18", "bloco": "BL. 42 (Sul)", "ref": "Extremidade sul (Carga e Descarga / Rua SD 5519)", "tipo": "Zona de Carga e Descarga", "cat": "zona", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 76.616, "y": 79.826}, {"id": "T-19", "bloco": "Ref. Mercadinho Valterlene", "ref": "Quina noroeste — próximo ao Mercadinho Valterlene", "tipo": "Zona de Circulação / Corredor", "cat": "zona", "status": "Confirmado", "ia": "Gravação Contínua Nuvem 7d (3 câmeras) | Analítico IA: Opcional", "x": 78.39, "y": 21.679}];
 const isConfigured = !SUPABASE_URL.includes("COLE_SUA") && !SUPABASE_ANON_KEY.includes("COLE_SUA");
 const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
@@ -201,8 +175,7 @@ function updateAuthUI(user) {
   document.body.classList.toggle('is-admin', !!user);
   document.getElementById('bLogin').style.display = user ? 'none' : 'inline-block';
   document.getElementById('uEmail').textContent = user ? user.email : '';
-  if (!user && addM) toggleAdd();
-  if (!user && moveId) cancelMove();
+  if (!user && addM) toggleAdd(); if (!user && moveId) cancelMove();
   render();
 }
 
@@ -252,7 +225,6 @@ async function doLogout() {
 
 function zoom(d){sc=Math.min(3,Math.max(.8,+(sc+d).toFixed(2)));document.getElementById('mIn').style.width=(sc*100)+'%'}
 function rZoom(){sc=1;document.getElementById('mIn').style.width='100%'}
-
 function toggleAdd(){
   if(!currentUser) return;
   if(moveId) cancelMove();
@@ -319,7 +291,6 @@ async function mapClick(e){
 
 function openEdit(id){
   if(!currentUser) return;
-  if(moveId) cancelMove();
   const cur = T.find(x => x.id === id);
   if(!cur) return;
   editId = cur.id;
@@ -338,7 +309,9 @@ function openEdit(id){
 
 function autoIA(){
   const c=document.getElementById('nCt').value;
-  document.getElementById('nIa').value='Gravação contínua em nuvem (7 dias) | Fibra Óptica (Rack 5U — Anexo Segurança) | Analítico IA: Opcional';
+  const idVal=(document.getElementById('nId').value||'').trim().toUpperCase();
+  const cams=idVal==='T-01'?'2 câmeras':'3 câmeras';
+  document.getElementById('nIa').value=`Gravação Contínua Nuvem 7d (${cams}) | Analítico IA: Opcional`;
   if(c==='opcional')document.getElementById('nSt').value='Opcional';
 }
 function cMod(){document.getElementById('aMod').classList.remove('open');pXY=null;editId=null;document.getElementById('nId').disabled=false;}
@@ -349,7 +322,7 @@ async function sNew(){
   const bloco=document.getElementById('nBl').value.trim()||'Novo Ponto';
   const ref=document.getElementById('nRf').value.trim()||'Definido no mapa';
   const cat=document.getElementById('nCt').value;
-  const tm={critico:'Banheiro — Crítico (Furto)',preventivo:'Banheiro (Preventivo)',opcional:'Banheiro (Opcional)',zona:'Zona de Acesso / Fluxo / Corredor'};
+  const tm={critico:'Banheiro — Crítico (Furto)',preventivo:'Banheiro (Preventivo)',opcional:'Banheiro (Opcional)',zona:'Zona de Acesso / Fluxo'};
   const status=document.getElementById('nSt').value;
   const ia=document.getElementById('nIa').value.trim();
 
@@ -375,7 +348,6 @@ async function sNew(){
 
 async function delT(id){
   if(!currentUser || !confirm('Remover permanentemente a torre '+id+' do banco de dados?')) return;
-  if(moveId === id) cancelMove();
   const { error } = await sb.from('torres').delete().eq('id', id);
   if (error) { alert('Erro ao remover: ' + error.message); return; }
   await loadFromDB();
